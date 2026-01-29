@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Beer Selection</title>
+
+    <style>
+        body {
+            background: linear-gradient(
+                to right,
+                rgb(133, 20, 114),
+                rgb(172, 221, 58)
+            );
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 40px auto;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #8fd61c;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #8013da;
+            color: white;
+        }
+
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        .center {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        input {
+            padding: 8px;
+            width: 220px;
+            margin: 8px;
+        }
+
+        #paymentSection,
+        #thankyou {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div id="tableSection">
+    <h2 style="text-align:center;">Select Your Beer 🍻</h2>
+
+    <table>
+        <tr>
+            <th>Beer Name</th>
+            <th>Price</th>
+            <th>Voltage</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>Heineken</td>
+            <td>3,000 frw</td>
+            <td>15V</td>
+            <td><button onclick="selectBeer('Heineken')">Select</button></td>
+        </tr>
+
+        <tr>
+            <td>Jack Daniel</td>
+            <td>6,000 frw</td>
+            <td>90V</td>
+            <td><button onclick="selectBeer('Jack Daniel')">Select</button></td>
+        </tr>
+
+        <tr>
+            <td>4 cousins</td>
+            <td>15,000 frw</td>
+            <td>25V</td>
+            <td><button onclick="selectBeer('4 cousins')">Select</button></td>
+        </tr>
+    </table>
+</div>
+
+
+<div id="paymentSection" class="center">
+    <h2>Payment</h2>
+    <p id="chosenBeer"></p>
+
+    
+    
+    <input type="number" id="amount" placeholder="Enter amount"><br>
+    <input type="password" id="pin" placeholder="Enter PIN"><br><br>
+
+    <button onclick="submitPayment()">Submit</button>
+</div>
+
+<div id="thankyou" class="center">
+    <h2>Thank you 🍻</h2>
+    <p id="finalMessage"></p>
+    <p>Please wait a little bit...</p>
+</div>
+
+<script>
+    let selectedBeer = "";
+
+    function selectBeer(beer) {
+        selectedBeer = beer;
+
+        document.getElementById("tableSection").style.display = "none";
+        document.getElementById("paymentSection").style.display = "block";
+
+        document.getElementById("chosenBeer").innerText =
+            "You selected: " + beer;
+    }
+
+    function submitPayment() {
+        let amount = document.getElementById("amount").value;
+        let pin = document.getElementById("pin").value;
+
+        if (amount === "" || pin === "") {
+            alert("Please enter amount and PIN");
+            return;
+        }
+
+        document.getElementById("paymentSection").style.display = "none";
+        document.getElementById("thankyou").style.display = "block";
+
+        document.getElementById("finalMessage").innerText =
+            "Beer: " + selectedBeer + " | Amount paid: " + amount + " frw";
+    }
+</script>
+
+</body>
+</html>
